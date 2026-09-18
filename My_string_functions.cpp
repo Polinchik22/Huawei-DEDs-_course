@@ -115,7 +115,6 @@ int my_strcmp(const char* lhs, const char* rhs) { //TODO цикл лен убр�
 
     cur_l = lhs[--l_ind];
     if (cur_l == '\0') {
-
         cur_r = rhs[r_ind];
 
         if (cur_r == '\0') {
