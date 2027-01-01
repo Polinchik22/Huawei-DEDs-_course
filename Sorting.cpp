@@ -7,7 +7,7 @@ int   CompareDown   (const void* a, const void* b);
 void  Swap          (int* a, int* b);
 
 void  Printing_data (int data[], int datas_size);
-// int   Datas_len     (int data[]);
+
 
 const int datas_len = 10;
 
@@ -17,10 +17,6 @@ int main() {
 
     Bubble_sort(list, datas_len, CompareDown);
     Printing_data(list, datas_len);
-    // assert(list);
-    printf("%d", *list);
-    printf("%zu", (sizeof(list)/sizeof(list[0])));
-
 }
 
 
@@ -60,17 +56,8 @@ void Swap(int* a, int* b) {
 int CompareDown(const void* value_a, const void* value_b) {
     const int a = *(const int*) value_a;
     const int b = *(const int*) value_b;
-    return b-a;
+    return (b > a) - (b < a);
 }
-
-
-// int Datas_len(int data[]) {
-//     if (!sizeof(data)) {
-//         return 0;
-//     }
-//
-//     return (sizeof(data[])/sizeof(data[0]));
-// }
 
 
 void Printing_data(int data[], int datas_len) {

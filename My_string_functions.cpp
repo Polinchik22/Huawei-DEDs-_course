@@ -1,16 +1,8 @@
-#include <stdio.h>
-#include <string.h>
-
-int   my_strlen(const char* string);
-int   my_puts  (const char* string);
-char* my_strcpy(char* to_str, const char* from_str);
-char* my_strcat(char* first_str, const char* second_str);
-int   my_strcmp(const char* lhs, const char* rhs);
-
+#include "My_string_functions.h"
 
 int main(){
     char s1[] = "abc";
-    printf("my_strlen(%s)) return: %d \n", s1, my_strlen(s1));
+    printf("my_strlen(%s) return: %d \n", s1, my_strlen(s1));
 
     my_puts("abs");
     my_puts("cde");
@@ -30,7 +22,7 @@ int main(){
     printf("\n");
 
     printf("my_strcat:");
-    my_puts(s5);
+    my_puts(s4);
     printf("\n");
 
     const char string[] = "Hello World!";
@@ -48,7 +40,7 @@ int my_strlen(const char* string) {
     while (string[len++] != '\0')
         {;}
 
-    return len;
+    return len - 1;
 }
 
 
@@ -59,12 +51,7 @@ int my_puts(const char* string) {
         current_i++;
     }
 
-    if (current_i > 0) {
-        putchar('\n');
-        return current_i;
-    }
-
-    return EOF;
+    return putchar('\n') == EOF ? EOF : current_i;
 }
 
 
@@ -82,7 +69,7 @@ char* my_strcpy(char* to_str, const char* from_str){
 
 
 char* my_strcat(char* first_str, const char* second_str) {
-    int len_first_str = my_strlen(first_str) - 1;
+    int len_first_str = my_strlen(first_str);
     int current_i = 0;
 
     while (second_str[current_i] != '\0') {
@@ -97,36 +84,9 @@ char* my_strcat(char* first_str, const char* second_str) {
 
 
 int my_strcmp(const char* lhs, const char* rhs) { //TODO цикл лен убрать
-    int l_ind = 0, r_ind = 0;
-    char cur_l = '\0', cur_r = '\0';
-
-    while(((cur_l = lhs[l_ind++]) != '\0') &&
-          ((cur_r = rhs[r_ind++]) != '\0')){
-
-        if (cur_l < cur_r) {
-            return -1;
-        }
-
-        if (cur_l > cur_r) {
-            return 1;
-        }
-
-    }
-
-    cur_l = lhs[--l_ind];
-    if (cur_l == '\0') {
-        cur_r = rhs[r_ind];
-
-        if (cur_r == '\0') {
-            return 0;
-        }
-        return -1;
-    }
-    return 1;
+    int index = 0;
+    while (lhs[index] && lhs[index] == rhs[index]) ++index;
+    const unsigned char a = lhs[index];
+    const unsigned char b = rhs[index];
+    return (a > b) - (a < b);
 }
-
-
-int my_strdup()
-
-
-
